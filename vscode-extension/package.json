@@ -1,0 +1,62 @@
+{
+  "name": "codeassist-vscode",
+  "displayName": "CodeAssist",
+  "description": "Local-first AST retrieval, static analysis, and Gemini BYOK debugging assistant",
+  "version": "0.2.0",
+  "publisher": "codeassist",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:codeassist.sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeassist-container",
+          "title": "CodeAssist",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeassist-container": [
+        {
+          "type": "webview",
+          "id": "codeassist.sidebar",
+          "name": "CodeAssist"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeAssist",
+      "properties": {
+        "codeassist.backendUrl": {
+          "type": "string",
+          "default": "wss://localhost:8000",
+          "description": "WebSocket Secure (WSS) URL of the CodeAssist FastAPI backend."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "typecheck": "tsc --noEmit",
+    "build:webview": "npm --prefix webview-ui run build"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.93.0",
+    "@types/ws": "^8.5.12",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

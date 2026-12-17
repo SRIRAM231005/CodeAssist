@@ -1,0 +1,261 @@
+:root {
+  color-scheme: light dark;
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: 13px;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  color: var(--vscode-foreground, #e4e4e7);
+  background: var(--vscode-sideBar-background, #18181b);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: calc(100vh - 24px);
+  box-sizing: border-box;
+}
+
+.workspace-main {
+  flex: 1 0 180px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.idle-center {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.idle-center h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+}
+
+.idle-center p,
+.empty-hint {
+  margin: 6px 0 0;
+  color: var(--vscode-descriptionForeground, #a1a1aa);
+  font-size: 11px;
+  text-align: center;
+}
+
+.empty-hint {
+  margin: auto 0;
+  padding: 12px 8px;
+}
+
+.input-section {
+  flex: 0 0 auto;
+}
+
+.view-heading {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.result-navigation {
+  flex: 0 0 auto;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--vscode-textLink-foreground, #60a5fa);
+  padding: 4px 0;
+}
+
+.trail-view,
+.graph-view {
+  min-width: 0;
+}
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attach-label input {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.section {
+  border: 1px solid var(--vscode-panel-border, #2e2e36);
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--vscode-input-border, #3f3f46);
+  background: var(--vscode-input-background, #27272a);
+  color: var(--vscode-input-foreground, #f4f4f5);
+  font: inherit;
+}
+
+button {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: var(--vscode-button-background, #2563eb);
+  color: var(--vscode-button-foreground, #ffffff);
+  font: inherit;
+  font-weight: 500;
+}
+
+button.secondary {
+  background: var(--vscode-button-secondaryBackground, #3f3f46);
+  color: var(--vscode-button-secondaryForeground, #f4f4f5);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.node-card {
+  border-left: 3px solid #3b82f6;
+  padding: 6px 8px;
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.error-box {
+  border-left: 3px solid #ef4444;
+  padding: 6px 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.rejected-draft {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.07);
+}
+
+.rejected-reason {
+  border-left: 3px solid #f59e0b;
+  padding: 6px 8px;
+  background: rgba(245, 158, 11, 0.12);
+  border-radius: 4px;
+}
+
+.rejected-ledger-updates {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+}
+
+.rejected-ledger-updates pre {
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 7px;
+  border-radius: 4px;
+  background: var(--vscode-textCodeBlock-background, rgba(0, 0, 0, 0.18));
+  font: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+}
+
+.link-btn {
+  background: transparent;
+  color: #60a5fa;
+  padding: 0;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.muted {
+  opacity: 0.75;
+  font-size: 11px;
+}
+
+.log-entry {
+  min-width: 0;
+  font-size: 11px;
+}
+
+.log-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.log-summary::-webkit-details-marker {
+  display: none;
+}
+
+.log-summary::after {
+  content: "⌄";
+  flex: 0 0 auto;
+  opacity: 0.55;
+}
+
+.log-entry[open] > .log-summary::after {
+  content: "⌃";
+}
+
+.log-label {
+  flex: 0 0 auto;
+  color: var(--vscode-descriptionForeground, #93c5fd);
+}
+
+.log-message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-full {
+  padding: 5px 0 2px 8px;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
